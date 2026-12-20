@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+.dm-sans-body-text {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    /* font-family: "Albert Sans", Arial, sans-serif;
+    font-size: 12px; */
+}
+:root{
+    --main_headings: #62645C;
+    --body_text: #77766F;
+    --secondary_accents: #958777;
+    --small_accents: #B18B78;
+    --section_background: #EDE4D5;
+
+}
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #d6c5ae, #f1e8da 48%, #cbb99f);
+}
+nav{
+    padding: 0.5rem;
+    position: fixed;
+    width: 70vw;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 2rem;
+
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.24);
+    color: #2f2a24;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 24px rgba(62, 45, 27, 0.22);
+} 
+
+nav>ul{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 6rem;
+}
+
+nav li{
+    color: var(--main_headings);
+    padding: 0.3rem 0 0.3rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+    transition: ease 250ms;
+    border-radius: 50px;
+
+}
+/* For the transition */
+nav li::before{
+    /* This is required so the content actually loads */
+    content:'';
+    /* So the content can sit behind the li element */
+    position:absolute;
+    /* making it centered exactly */
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%) scale(0);
+    /* making it the exact size of its ancestor (the li element) */
+    width: 135%;
+    height: 107%;
+
+    border-radius: 50px;
+    border: 2px solid rgba(177, 139, 120, 0.7);
+    background: rgba(177, 139, 120, 0.24);
+    
+    z-index: -1;
+    transition: transform ease 0.4s;
+}
+
+nav li:hover,
+nav li:focus{
+    font-size: 1.1em;
+}
+
+nav li:hover::before,
+nav li:hover::before{
+    transform: translate(-50%,-50%)scale(1);
+}
